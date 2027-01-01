@@ -26,8 +26,8 @@ object PreferenceBallotAssembler {
         val ballotState =
           if votes.map(_.value).contains("N") then NO
           else if votes.map(_.value).contains("A") then NOT_VOTED
-          else if !PreferenceBallotAssembler.isBallotValid(votes.map(_.weight)) then
-            INVALID
+          else if !PreferenceBallotAssembler.isBallotValid(votes.map(_.weight))
+          then INVALID
           else PREFERENCE
 
         PreferenceBallot(
@@ -35,7 +35,8 @@ object PreferenceBallotAssembler {
           ballotNumber,
           votes
             .filter(v => v.value == "Y")
-            .map(v => PreferenceVote(v.optionId, v.weight)),
+            .map(v => PreferenceVote(v.optionId, v.weight))
+            .sortBy(_.optionId),
           ballotState
         )
       }
