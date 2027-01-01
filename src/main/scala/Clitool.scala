@@ -2,7 +2,7 @@ package de.finn_wilken.voteexporter
 
 import openslides.OpenSlidesClient
 import prefenceTool.PreferenceToolClient
-import preferenceReconstruction.BallotReconstructor
+import preferenceReconstruction.PreferenceBallotAssembler
 
 import scala.io.StdIn
 
@@ -32,8 +32,8 @@ object Clitool {
     options.foreach((_, u) => println(s"${u.firstName} ${u.lastName}"))
 
     val votes = openSlidesClient.getVotes(pollId)
-    var ballots = BallotReconstructor.reconstructBallots(votes)
-    ballots = ballots.map(BallotReconstructor.addZeroPreferences(options, _))
+    var ballots = PreferenceBallotAssembler.reconstructBallots(votes)
+    ballots = ballots.map(PreferenceBallotAssembler.addZeroPreferences(options, _))
 
     ballots.foreach { ballot =>
       println("---------")

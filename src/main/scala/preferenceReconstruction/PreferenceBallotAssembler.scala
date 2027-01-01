@@ -6,7 +6,7 @@ import openslides.{User, Vote}
 
 import scala.language.postfixOps
 
-object BallotReconstructor {
+object PreferenceBallotAssembler {
 
   /** Reconstructs a [[List]] of [[Vote]]s into the [[PreferenceBallot]] and
     * checks if the vote is valid
@@ -26,7 +26,7 @@ object BallotReconstructor {
         val ballotState =
           if votes.map(_.value).contains("N") then NO
           else if votes.map(_.value).contains("A") then NOT_VOTED
-          else if !BallotReconstructor.isBallotValid(votes.map(_.weight)) then
+          else if !PreferenceBallotAssembler.isBallotValid(votes.map(_.weight)) then
             INVALID
           else PREFERENCE
 
