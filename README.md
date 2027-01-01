@@ -1,8 +1,8 @@
-# Openslides STV Bridge
+# STV OpenSlides Bridge
 
 This tools allows to use [OpenSlides](https://openslides.com/) with
-the [Signle Transferable Vote](https://github.com/BGehrels/singleTransferableVoteElections-web) (STV) System. It
-automatically downloads all Ballots and inserts into STV for further couting.
+the [Single Transferable Vote](https://github.com/BGehrels/singleTransferableVoteElections-web) (STV) System. It
+automatically downloads all ballots and inserts into STV for further counting.
 
 ## Setup in OpenSlides:
 The ballot uses cumulative voting, so enable vote accumulation in the meeting settings.
